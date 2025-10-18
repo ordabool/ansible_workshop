@@ -22,4 +22,11 @@ Vagrant.configure("2") do |config|
     it.vm.hostname = "ansible-tests-02"
     it.vm.network "private_network", ip: "192.168.33.11"
   end
+
+  config.vm.define "ansible-proxmox-01" do |it|
+    it.vm.box = "xoan/proxmox-ve_8.0"
+    it.vm.box_version = "1.0"
+    it.vm.hostname = "ansible-proxmox-01"
+    it.vm.network "private_network", ip: "192.168.33.12"
+  end
 end

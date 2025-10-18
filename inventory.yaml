@@ -1,12 +1,19 @@
+all:
+  vars:
+    ansible_python_interpreter: /usr/bin/python3
+    ansible_connection: ssh
+    ansible_user: vagrant
+    ansible_port: 22
+    ansible_ssh_private_key_file: ./.vagrant/vagrant.key.rsa
+
 vms:
   hosts:
     ansible-tests-01:
       ansible_host: 192.168.33.10
     ansible-tests-02:
       ansible_host: 192.168.33.11
-  vars:
-      ansible_python_interpreter: /usr/bin/python3
-      ansible_connection: ssh
-      ansible_user: vagrant
-      ansible_port: 22
-      ansible_ssh_private_key_file: ./.vagrant/vagrant.key.rsa
+
+hypervisors:
+  hosts:
+    ansible-proxmox-01:
+      ansible_host: 192.168.33.12
